@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Panel{% endblock %}
+
+{% block content %}
+    <h1 class="text-center">Admin Panel - Manage Recipes</h1>
+
+    <form action="{{ url_for('main.add_recipe') }}" method="POST" enctype="multipart/form-data">
+        <input type="text" name="name" class="form-control mb-2" placeholder="Recipe Name" required>
+        <textarea name="ingredients" class="form-control mb-2" placeholder="Ingredients (one per line)" required></textarea>
+        <textarea name="instructions" class="form-control mb-2" placeholder="Instructions (one per line)" required></textarea>
+        
+        <!-- Image file input -->
+        <input type="file" name="image_file" class="form-control mb-2" accept="image/*">
+        
+        <button type="submit" class="btn btn-success">Add Recipe</button>
+    </form>
+    
+    <hr class="my-4">
+    <h2 class="mb-3">Existing Recipes</h2>
+    
+    {% if recipes %}
+        <div class="row">
+            {% for recipe in recipes %}
+                <div class="col-md-6 mb-4">
+                    <div class="card">
+                        {% if recipe.image_filename %}
+                            <img src="{{ url_for('static', filename='uploads/' ~ recipe.image_filename) }}" class="card-img-top" alt="{{ recipe.name }}">
+                        {% endif %}
+                        <div class="card-body">
+                            <form action="{{ url_for('main.update_recipe', recipe_id=recipe.id) }}" method="POST" enctype="multipart/form-data">
+                                <div class="mb-2">
+                                    <label class="form-label">Name</label>
+                                    <input type="text" name="name" class="form-control" value="{{ recipe.name }}" required>
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label">Ingredients</label>
+                                    <textarea name="ingredients" class="form-control" rows="4" required>{{ recipe.ingredients }}</textarea>
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label">Instructions</label>
+                                    <textarea name="instructions" class="form-control" rows="4" required>{{ recipe.instructions }}</textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Replace image (optional)</label>
+                                    <input type="file" name="image_file" class="form-control" accept="image/*">
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                                    <a href="{{ url_for('main.delete_recipe', recipe_id=recipe.id) }}" class="btn btn-danger" onclick="return confirm('Delete this recipe?');">Delete</a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No recipes yet.</p>
+    {% endif %}
+    
+{% endblock %}
