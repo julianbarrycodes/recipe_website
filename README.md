@@ -2,6 +2,11 @@
 
 A private web app for collecting and sharing family recipes. Family members sign up, browse and search the recipe collection, rate recipes and leave comments. An admin manages the recipes, including photos.
 
+<img width="1498" height="848" alt="image" src="https://github.com/user-attachments/assets/9d9b2746-046e-4c1b-9f52-aabd8fcb9a74" />
+
+<img width="1498" height="848" alt="image" src="https://github.com/user-attachments/assets/e5873bd7-1cb2-4cb0-8add-4ff5207955b6" />
+
+
 ## Features
 
 - **User accounts:** registration and login with hashed passwords (Flask-Login, Werkzeug)
